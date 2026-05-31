@@ -1,0 +1,37 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h2>Список читачів та їхні книги</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Читач</th>
+            <th>Контакти</th>
+            <th>Дата запису</th>
+            <th>Взяті книги (Завдання 3)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reader in readers %}
+        <tr>
+            <td><b>{{ reader.last_name }} {{ reader.first_name }}</b></td>
+            <td>📞 {{ reader.phone }}<br>✉ {{ reader.email }}</td>
+            <td>{{ reader.date_joined }}</td>
+            <td>
+                {% if reader.books.all %}
+                    <ul style="margin: 0; padding-left: 20px;">
+                        {% for book in reader.books.all %}
+                            <li style="color: #1e3a8a;">«{{ book.title }}» ({{ book.author }})</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <span style="color: #64748b; font-style: italic;">Немає взятих книг</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="text-align: center;">Читачів ще немає.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<h2>Каталог книг</h2>
+
+<div style="margin-bottom: 20px; gap: 10px; display: flex;">
+    <a href="{% url 'book_list' %}?mode=all" class="btn-filter {% if mode == 'all' %}active{% endif %}">Усі книги</a>
+    <a href="{% url 'book_list' %}?mode=available" class="btn-filter {% if mode == 'available' %}active{% endif %}">Книги у наявності</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Автор</th>
+            <th>Рік</th>
+            <th>Жанр/Стиль</th>
+            <th>Видавництво</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td><b>{{ book.title }}</b></td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>{{ book.genre }}</td>
+            <td>{{ book.publisher }}</td>
+            <td>
+                {% if book.reader %}
+                    <span class="badge bg-red">У читача: {{ book.reader }}</span>
+                {% else %}
+                    <span class="badge bg-green">В наявності</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="text-align: center; color: #64748b;">Книг не знайдено.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
